@@ -1,0 +1,81 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  voice_to_speaker.yaml
+#
+#  tts-1    → piper (fast CPU, no cloning)
+#  tts-1-hd → XTTS-v2 (GPU, voice cloning, multilingual)
+#
+#  XTTS WAV requirements: mono, 22050 Hz, 6-15 seconds, clean audio.
+#  Convert: ffmpeg -i input.mp3 -ac 1 -ar 22050 -t 10 voices/myvoice.wav
+# ─────────────────────────────────────────────────────────────────────────────
+
+tts-1:
+  alloy:
+    model: voices/en_US-lessac-medium.onnx
+    speaker:
+  echo:
+    model: voices/en_US-ryan-high.onnx
+    speaker:
+  fable:
+    model: voices/en_GB-alan-medium.onnx
+    speaker:
+  onyx:
+    model: voices/en_US-danny-low.onnx
+    speaker:
+  nova:
+    model: voices/en_US-amy-medium.onnx
+    speaker:
+  shimmer:
+    model: voices/en_US-emma-medium.onnx
+    speaker:
+
+tts-1-hd:
+  # ── Only list voices whose WAV file actually exists in voices/ ────────────
+  # Remove or comment out any entry whose WAV is missing — XTTS will crash
+  # with a confusing UnboundLocalError if the speaker WAV doesn't exist.
+
+  # French voice clone — requires voices/french_woman.wav
+  inari:
+    model: xtts
+    speaker: voices/inari.wav
+    language: fr
+    temperature: 0.9      # higher = more expressive/varied, lower = more monotone
+  inari_long:
+    model: xtts
+    speaker: voices/inari_long.wav
+    language: fr
+  beemo_fr:
+    model: xtts
+    speaker: voices/beemo.wav
+    language: fr
+  beemo:
+    model: xtts
+    speaker: voices/beemo.wav
+  alloy:
+    model: xtts
+    speaker: voices/alloy.wav
+  echo:
+    model: xtts
+    speaker: voices/echo.wav
+  fable:
+    model: xtts
+    speaker: voices/fable.wav
+  onyx:
+    model: xtts
+    speaker: voices/onyx.wav
+  nova:
+    model: xtts
+    speaker: voices/nova.wav
+  shimmer:
+    model: xtts
+    speaker: voices/shimmer.wav
+
+  # Add more voices here once you have the WAV files:
+  # alloy:
+  #   model: xtts
+  #   speaker: voices/alloy.wav
+  #   language: en
+  #
+  # french_man:
+  #   model: xtts
+  #   speaker: voices/french_man.wav
+  #   language: fr

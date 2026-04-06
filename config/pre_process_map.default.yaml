@@ -1,0 +1,4 @@
+# Pre-process map — regex substitutions applied to input text before synthesis.
+# Format: list of [pattern, replacement] pairs.
+# Must be a valid YAML list (even if empty).
+[]

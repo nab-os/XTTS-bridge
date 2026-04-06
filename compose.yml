@@ -1,0 +1,40 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  XTTS-v2  →  OpenAI-compatible TTS bridge
+#  AMD RDNA 4 / ROCm  —  port 8001
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+  xtts-bridge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: xtts-bridge:local
+    container_name: xtts-bridge
+    restart: unless-stopped
+
+    devices:
+      - /dev/kfd
+      - /dev/dri
+    group_add:
+      - video
+    security_opt:
+      - seccomp=unconfined
+    cap_add:
+      - SYS_PTRACE
+    ipc: host
+
+    ports:
+      - "8001:8000"
+
+    env_file:
+      - speech.env
+
+    volumes:
+      - ./voices:/app/voices
+      - ./config:/app/config
+      # HuggingFace cache only — model is baked into the image
+      - xtts-hf-cache:/root/.cache/huggingface
+
+volumes:
+  xtts-hf-cache:
+    driver: local
